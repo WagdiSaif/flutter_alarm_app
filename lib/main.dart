@@ -1,6 +1,6 @@
 import 'package:alarm/alarm.dart';
 import 'package:alarmapp/core/utils/functions.dart';
-import 'package:alarmapp/foreground_service/platform_initializer.dart';
+import 'package:alarmapp/services/foreground_service/platform_initializer.dart';
 
 import 'package:alarmapp/services/alarm_shared_preference.dart';
 import 'package:alarmapp/core/app_theme/app_theme.dart';

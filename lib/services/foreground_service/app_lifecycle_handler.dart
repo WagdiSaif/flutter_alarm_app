@@ -4,7 +4,7 @@ import 'package:alarmapp/core/enums/applifecycle_enum.dart';
 import 'package:alarmapp/core/enums/stopwatch_enum.dart';
 import 'package:alarmapp/core/enums/timer_enum.dart';
 import 'package:alarmapp/data/models/stopwatch_state.dart';
-import 'package:alarmapp/foreground_service/platform_initializer.dart';
+import 'package:alarmapp/services/foreground_service/platform_initializer.dart';
 import 'package:alarmapp/ui/home_screen.dart';
 import 'package:alarmapp/ui/stopwatch_screen.dart';
 import 'package:alarmapp/ui/timer_preset_screeen.dart';

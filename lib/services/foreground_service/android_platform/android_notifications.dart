@@ -1,5 +1,5 @@
 import 'package:alarmapp/core/enums/stopwatch_enum.dart';
-import 'package:alarmapp/foreground_service/android_platform/android_foreground_service.dart';
+import 'package:alarmapp/services/foreground_service/android_platform/android_foreground_service.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 class AndroidNotifications {

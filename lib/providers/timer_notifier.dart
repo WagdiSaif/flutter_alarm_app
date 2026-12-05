@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:alarmapp/core/enums/timer_enum.dart';
 import 'package:alarmapp/data/models/timer_state.dart';
-import 'package:alarmapp/foreground_service/audio_source.dart';
+import 'package:alarmapp/services/foreground_service/audio_source.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:just_audio/just_audio.dart';
 

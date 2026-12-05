@@ -5,9 +5,9 @@ import 'package:alarmapp/core/enums/stopwatch_enum.dart';
 import 'package:alarmapp/core/enums/timer_enum.dart';
 import 'package:alarmapp/core/utils/functions.dart';
 import 'package:alarmapp/data/models/stopwatch_state.dart';
-import 'package:alarmapp/foreground_service/android_platform/android_foreground_service.dart';
-import 'package:alarmapp/foreground_service/android_platform/android_notifications.dart';
-import 'package:alarmapp/foreground_service/audio_source.dart';
+import 'package:alarmapp/services/foreground_service/android_platform/android_foreground_service.dart';
+import 'package:alarmapp/services/foreground_service/android_platform/android_notifications.dart';
+import 'package:alarmapp/services/foreground_service/audio_source.dart';
 
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 

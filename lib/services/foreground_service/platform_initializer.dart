@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:alarmapp/foreground_service/android_platform/android_foreground_service.dart';
-import 'package:alarmapp/foreground_service/ios_platform/ios_foreground_service.dart';
+import 'package:alarmapp/services/foreground_service/android_platform/android_foreground_service.dart';
+import 'package:alarmapp/services/foreground_service/ios_platform/ios_foreground_service.dart';
 
 enum PlatformType { ios, android }
 

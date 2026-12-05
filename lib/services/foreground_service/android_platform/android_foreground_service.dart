@@ -6,9 +6,9 @@ import 'package:alarmapp/core/enums/applifecycle_enum.dart';
 
 import 'package:alarmapp/data/models/laps.dart';
 import 'package:alarmapp/data/models/stopwatch_state.dart';
-import 'package:alarmapp/foreground_service/android_platform/android_notifications.dart';
-import 'package:alarmapp/foreground_service/android_platform/foreground_service_handler.dart';
-import 'package:alarmapp/foreground_service/audio_source.dart';
+import 'package:alarmapp/services/foreground_service/android_platform/android_notifications.dart';
+import 'package:alarmapp/services/foreground_service/android_platform/foreground_service_handler.dart';
+import 'package:alarmapp/services/foreground_service/audio_source.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';

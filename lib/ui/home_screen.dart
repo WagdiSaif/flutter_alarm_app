@@ -5,10 +5,10 @@ import 'package:alarmapp/core/app_theme/app_colors.dart';
 import 'package:alarmapp/core/app_theme/app_texts_styles.dart';
 import 'package:alarm/alarm.dart';
 import 'package:alarm/utils/alarm_set.dart';
-import 'package:alarmapp/foreground_service/android_platform/android_foreground_service.dart';
-import 'package:alarmapp/foreground_service/app_lifecycle_handler.dart';
-import 'package:alarmapp/foreground_service/ios_platform/ios_foreground_service.dart';
-import 'package:alarmapp/foreground_service/platform_initializer.dart';
+import 'package:alarmapp/services/foreground_service/android_platform/android_foreground_service.dart';
+import 'package:alarmapp/services/foreground_service/app_lifecycle_handler.dart';
+import 'package:alarmapp/services/foreground_service/ios_platform/ios_foreground_service.dart';
+import 'package:alarmapp/services/foreground_service/platform_initializer.dart';
 import 'package:alarmapp/main.dart';
 
 import 'package:alarmapp/services/alarm_shared_preference.dart';
