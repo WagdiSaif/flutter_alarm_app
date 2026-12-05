@@ -141,7 +141,7 @@ public class LiveActivityPlugin: NSObject, FlutterPlugin {
             
             StopwatchStorage.remove()
             
-            //Remmber That All The following Numrical Data in Milisecond Incoming from Flutter
+//Remember That All The following Numerical Data in Millisecond Incoming from Flutter
             if let lapsData=args["laps"] as? [[String:Any]]{
                 
                 for lap in lapsData {

@@ -12,7 +12,8 @@ import 'package:alarmapp/foreground_service/platform_initializer.dart';
 import 'package:alarmapp/main.dart';
 
 import 'package:alarmapp/services/alarm_shared_preference.dart';
-import 'package:alarmapp/services/permission_helper.dart';
+
+import 'package:alarmapp/ui/extensions/permission_extension.dart';
 
 import 'package:alarmapp/ui/stopwatch_screen.dart';
 import 'package:alarmapp/ui/timer_preset_screeen.dart';
@@ -28,6 +29,7 @@ final platformInitializerProvider = Provider<PlatformInitializer>(
 final iosForegroundServiceProvider = Provider<IosForegroundService>(
   (ref) => IosForegroundService(),
 );
+
 final androidForegroundServiceProvider = Provider<AndroidForegroundService>(
   (ref) => AndroidForegroundService(),
 );
@@ -141,11 +143,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       },
     );
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      await PermissionHelpers().requestNotificationPermission();
+      await ref.requestPlatformPermissions(context);
 
-      await ref.read(appLifecycleHandlerProvider).onResume();
+      await ref
+          .read(appLifecycleHandlerProvider)
+          .onResume(); //called first When The App Starts
 
-      await ref.read(alarmControllerProvider).rescheduleAlarms();
+      await ref
+          .read(alarmControllerProvider)
+          .rescheduleAlarms(); //Starts Reschedule All Alarms.
     });
   }
 

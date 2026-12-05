@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:alarmapp/core/app_theme/app_colors.dart';
 import 'package:alarmapp/data/database/app_database.dart';
@@ -7,9 +6,10 @@ import 'package:alarmapp/data/database/app_database.dart';
 import 'package:alarmapp/core/utils/functions.dart';
 import 'package:alarmapp/data/repositories/alarm_repository.dart';
 import 'package:alarmapp/data/repositories/impl/impl_alarm_repository.dart';
-import 'package:alarmapp/services/permission_helper.dart';
 
 import 'package:alarmapp/sizer.dart';
+import 'package:alarmapp/ui/extensions/permission_extension.dart';
+
 import 'package:alarmapp/ui/widgets/permissoin_dialog.dart';
 import 'package:alarmapp/ui/widgets/toast_message.dart';
 import 'package:alarmapp/data/models/alarm_model.dart';
@@ -23,8 +23,6 @@ import 'package:alarmapp/ui/widgets/alarm_bottom_sheet.dart';
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
-import 'package:permission_handler/permission_handler.dart';
 
 final databaseProvider = Provider<AlarmDatabase>((ref) {
   final db = AlarmDatabase();
@@ -353,7 +351,7 @@ class _AddAlarmScreen extends ConsumerState<AddAlarmScreen> {
       final alarmNote =
           '${getAlarmDay(fireAt.weekday).shortName}  ${formatTime12Hours(selectedTime, use24Hour: MediaQuery.of(context).alwaysUse24HourFormat)} ${selectedTime.period.name.toUpperCase()}. Click to Stop';
 
-      bool allowed = await _requestPlatformPermissions(context);
+      bool allowed = await ref.requestPlatformPermissions(context);
 
       if (allowed) {
         final isAdded = await ref
@@ -368,59 +366,5 @@ class _AddAlarmScreen extends ConsumerState<AddAlarmScreen> {
         }
       }
     }
-  }
-
-  Future<bool> _requestPlatformPermissions(BuildContext context) async {
-    if (Platform.isIOS) {
-      return _requestIosPermissions(context);
-    }
-
-    final initialExact = await Permission.scheduleExactAlarm.isGranted;
-    final initailNotif = await Permission.notification.isGranted;
-
-    if (initialExact && initailNotif) {
-      return true;
-    }
-
-    if (!context.mounted) return false;
-    final isConfirmed = await ref
-        .read(permissionProvider)
-        .showPermissionGuideline(context);
-
-    if (isConfirmed != true) {
-      return false;
-    }
-
-    if (!context.mounted) return false;
-    final requestedPermission = await PermissionHelpers()
-        .requestNotificationPermission();
-
-    return requestedPermission;
-  }
-
-  Future<bool> _requestIosPermissions(BuildContext context) async {
-    PermissionStatus status = await Permission.notification.status;
-    if (status.isGranted) return true;
-
-    if (status.isDenied) {
-      status = await Permission.notification.request();
-    }
-    if (status.isGranted) return true;
-
-    if (status.isPermanentlyDenied) {
-      if (!context.mounted) return false;
-      final isConfirmed = await ref
-          .read(permissionProvider)
-          .showPermissionGuideline(context);
-
-      if (isConfirmed != true || !context.mounted) return false;
-
-      await ref.read(permissionProvider).showOpenSettingsPermission(context);
-      status = await Permission.notification.status;
-
-      return status.isGranted;
-    }
-
-    return false;
   }
 }

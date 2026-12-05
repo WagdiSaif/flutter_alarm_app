@@ -21,6 +21,7 @@ class IosForegroundService {
       await _liveActivitie.init(appGroupId: appGroupID);
 
       final isSupported = await _liveActivitie.areActivitiesSupported();
+      log('Is Activities Supported: $isSupported');
     } catch (e, stackTrace) {
       log('Failed to initialization ios ', error: e, stackTrace: stackTrace);
     }

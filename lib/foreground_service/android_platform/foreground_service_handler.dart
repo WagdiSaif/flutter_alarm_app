@@ -8,7 +8,6 @@ import 'package:alarmapp/data/models/stopwatch_state.dart';
 import 'package:alarmapp/foreground_service/android_platform/android_foreground_service.dart';
 import 'package:alarmapp/foreground_service/android_platform/android_notifications.dart';
 import 'package:alarmapp/foreground_service/audio_source.dart';
-import 'package:flutter/rendering.dart';
 
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 

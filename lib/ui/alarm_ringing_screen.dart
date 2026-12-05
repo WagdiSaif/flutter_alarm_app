@@ -1,5 +1,5 @@
 import 'package:alarmapp/core/app_theme/app_theme.dart';
-import 'package:alarmapp/core/extensions.dart';
+import 'package:alarmapp/core/extensions/format_date_extension.dart';
 import 'package:alarmapp/core/utils/functions.dart';
 import 'package:alarmapp/sizer.dart';
 

@@ -17,10 +17,14 @@ class AppLifecycleHandler {
 
   AppLifecycleHandler({required this._ref});
 
-  bool _isBackgroundServiceActive = false;
+  bool _isBackgroundServiceActive =
+      false; //Prevents Duplicate calls when app goes to Background
+  bool _isForegroundServiceActive =
+      false; //Prevents Duplicate calls when app come from Background
 
   Future<void> onBackground() async {
     try {
+      _isForegroundServiceActive = false;
       if (_isBackgroundServiceActive) return;
       _isBackgroundServiceActive = true;
 
@@ -114,7 +118,7 @@ class AppLifecycleHandler {
       );
     }
 
-    stopwatchState.reset(); //Reset State after Start Working in Background.
+    stopwatchState.reset(); //Reset State after Starts Working in Background.
 
     timerState.reset(); //
   }
@@ -179,13 +183,18 @@ class AppLifecycleHandler {
     await foregroundServiceProvider.startBackgroundService(
       service: isSaved ? tragetService : ActiveService.none,
     );
-    stopwatchState.reset(); //Reset State after Start Working in Background.
+    stopwatchState.reset(); //Resets The  State When App goes to  Background.
 
     timerState.reset(); //
   }
 
   Future<void> onResume() async {
     _isBackgroundServiceActive = false;
+    if (_isForegroundServiceActive) {
+      return;
+    }
+    _isForegroundServiceActive = true;
+
     final platform = _ref.read(platformInitializerProvider).platformType;
     try {
       if (platform == PlatformType.android) {

@@ -1,7 +1,7 @@
 import 'dart:developer';
 
 import 'package:alarmapp/data/database/app_database.dart';
-import 'package:alarmapp/core/extensions.dart';
+import 'package:alarmapp/core/extensions/format_date_extension.dart';
 import 'package:alarmapp/data/models/alarm_days_model.dart';
 import 'package:alarmapp/data/models/alarm_model.dart';
 

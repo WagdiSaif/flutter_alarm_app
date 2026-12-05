@@ -3,7 +3,7 @@ import 'dart:developer';
 
 import 'package:alarmapp/data/repositories/alarm_repository.dart';
 import 'package:alarmapp/services/alarm_shared_preference.dart';
-import 'package:alarmapp/core/extensions.dart';
+import 'package:alarmapp/core/extensions/format_date_extension.dart';
 
 import 'package:alarmapp/data/models/alarm_model.dart';
 import 'package:alarmapp/services/alarm_scheduler.dart';

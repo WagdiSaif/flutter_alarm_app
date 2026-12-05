@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:alarmapp/core/enums/stopwatch_enum.dart';
-import 'package:alarmapp/core/utils/functions.dart';
+
 import 'package:alarmapp/data/models/laps.dart';
 import 'package:alarmapp/data/models/stopwatch_state.dart';
-import 'package:flutter/foundation.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class StopwatchNotifier extends Notifier<StopwatchState> {
