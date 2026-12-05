@@ -18,8 +18,8 @@ class SizerUitles extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final w = MediaQuery.of(context).size.width;
-        final h = MediaQuery.of(context).size.height;
+        final w = MediaQuery.sizeOf(context).width;
+        final h = MediaQuery.sizeOf(context).height;
 
         SizerModel.initSize(h, w);
         return builder(context);
